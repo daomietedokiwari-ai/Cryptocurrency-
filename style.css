@@ -1,0 +1,12 @@
+body{font-family:Arial;background:#f5f7fb;margin:0;padding:0}
+.container{max-width:900px;margin:30px auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.05)}
+input{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:6px}
+button{padding:10px 12px;border:0;background:#2065d1;color:#fff;border-radius:6px;cursor:pointer}
+h1,h2,h3{margin:6px 0}
+.two-col{display:flex;gap:20px}
+.two-col>div{flex:1}
+#tabs button{margin-right:6px;background:#eee;border-radius:6px;padding:8px}
+.tab{margin-top:12px}
+#userBadge{margin-right:8px;font-weight:600}
+ul{padding-left:18px}
+section{margin-top:12px}

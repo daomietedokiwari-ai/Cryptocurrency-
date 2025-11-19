@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>CryptoHub — Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js" defer></script>
+  <script>
+    // simple admin guard: password stored in localStorage (demo only)
+    const ADMIN_KEY = "cryptohub_admin";
+    if (!localStorage.getItem(ADMIN_KEY)) {
+      const pw = prompt("Enter admin password (demo): default 'admin123'");
+      if (pw !== 'admin123') {
+        alert('Wrong password — demo admin locked.');
+        location.href = 'index.html';
+      } else {
+        localStorage.setItem(ADMIN_KEY, '1');
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>Admin Panel (Demo)</h1>
+    <h3>Users (local)</h3>
+    <ul id="usersList"></ul>
+
+    <h3>Listings</h3>
+    <ul id="adminListings"></ul>
+
+    <button onclick="logoutAdmin()">Logout Admin</button>
+  </div>
+
+  <script>
+    function logoutAdmin(){
+      localStorage.removeItem('cryptohub_admin');
+      location.href='index.html';
+    }
+    // show users
+    const users = JSON.parse(localStorage.getItem('users') || '{}');
+    const ul = document.getElementById('usersList');
+    for (const u in users) {
+      const li = document.createElement('li');
+      li.innerText = u;
+      ul.appendChild(li);
+    }
+    const listings = JSON.parse(localStorage.getItem('local_listings') || '[]');
+    const ul2 = document.getElementById('adminListings');
+    listings.forEach((l, i) => {
+      const li = document.createElement('li');
+      li.innerText = `#${i} seller:${l.seller} amount:${l.amountETH} status:${l.status}`;
+      ul2.appendChild(li);
+    });
+  </script>
+</body>
+</html>

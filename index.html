@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>CryptoHub — Login</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <h1>CryptoHub</h1>
+    <div id="tabs">
+      <button onclick="showTab('login')">Login</button>
+      <button onclick="showTab('signup')">Sign up</button>
+      <button onclick="showTab('wallet')">Wallet Login</button>
+    </div>
+
+    <div id="login" class="tab">
+      <h3>Login (Local)</h3>
+      <input id="loginEmail" type="email" placeholder="Email">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p>Don’t have an account? <a href="#" onclick="showTab('signup')">Sign up</a></p>
+    </div>
+
+    <div id="signup" class="tab" style="display:none;">
+      <h3>Sign up (Local)</h3>
+      <input id="signupEmail" type="email" placeholder="Email">
+      <input id="signupPassword" type="password" placeholder="Password (min 6)">
+      <button onclick="signup()">Sign Up</button>
+      <p>Already have an account? <a href="#" onclick="showTab('login')">Login</a></p>
+    </div>
+
+    <div id="wallet" class="tab" style="display:none;">
+      <h3>Wallet Login (MetaMask)</h3>
+      <button onclick="walletLogin()">Connect MetaMask</button>
+      <p id="walletAddr"></p>
+      <p>Or use <a href="#" onclick="showTab('signup')">Local signup</a>.</p>
+    </div>
+
+    <p style="margin-top:12px; font-size:0.9em; color:#666;">
+      This demo supports Local (browser) accounts and Wallet login. For production use a real auth provider.
+    </p>
+  </div>
+</body>
+</html>

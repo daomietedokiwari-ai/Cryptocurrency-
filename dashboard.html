@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>CryptoHub — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.6.0/dist/ethers.min.js"></script>
+  <script src="app.js" defer></script>
+  <script src="auth.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h1>Dashboard</h1>
+      <div>
+        <span id="userBadge"></span>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <section>
+      <h2>Wallet</h2>
+      <button onclick="connectWallet()">Connect MetaMask</button>
+      <p id="walletDisplay"></p>
+    </section>
+
+    <section>
+      <h2>Balances</h2>
+      <p>On-contract balance (mock): <span id="balance">0</span> ETH</p>
+      <p>Invested: <span id="invested">0</span> ETH</p>
+    </section>
+
+    <section>
+      <h2>Deposit</h2>
+      <input id="depositAmount" placeholder="Amount in ETH">
+      <button onclick="deposit()">Deposit (send to contract)</button>
+    </section>
+
+    <section>
+      <h2>Withdraw</h2>
+      <input id="withdrawAmount" placeholder="Amount in ETH">
+      <button onclick="withdraw()">Withdraw</button>
+    </section>
+
+    <section>
+      <h2>Invest</h2>
+      <input id="investAmount" placeholder="Amount in ETH">
+      <button onclick="invest()">Invest (mock)</button>
+    </section>
+
+    <section>
+      <h2>P2P Escrow</h2>
+      <div class="two-col">
+        <div>
+          <h4>Create Escrow</h4>
+          <input id="seller" placeholder="Seller address">
+          <input id="escrowAmount" placeholder="Amount in ETH">
+          <button onclick="createEscrow()">Create Escrow</button>
+        </div>
+        <div>
+          <h4>Fund / Manage</h4>
+          <input id="fundId" placeholder="Escrow ID">
+          <button onclick="fundEscrow()">Fund</button>
+          <input id="releaseId" placeholder="Escrow ID">
+          <button onclick="releaseEscrow()">Release</button>
+          <input id="refundId" placeholder="Escrow ID">
+          <button onclick="refundEscrow()">Refund</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>P2P Listings (local)</h2>
+      <button onclick="createLocalListing()">Create Local Listing</button>
+      <ul id="listings"></ul>
+    </section>
+
+    <hr>
+    <p style="font-size:0.9em; color:#666;">Admin panel: <a href="admin.html">Open admin</a> (demo)</p>
+  </div>
+</body>
+</html>
